@@ -1,0 +1,1 @@
+Este repositorio pretende almacenar contenido para configuracion utiles al momento de instalar serviidores, estar en proceso de desarrollo de algun proyecto, etc.
