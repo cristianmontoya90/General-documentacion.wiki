@@ -1,0 +1,44 @@
+Pasos:
+
+1. Dirigirse a la carpeta "/etc/apache2"
+
+2. En la carpeta "sites-available" crear un archivo con el nombre de dominio que deseas utilizar "mydominio.com.conf"
+
+3. Abrir el archivo "mydominio.com.conf" con el editor de texto de su preferencia (vim, vi, nano ...) y poner escribir la siguiente configuracion:
+<VirtualHost *:80>
+        ServerAdmin mydominio@.com
+        ServerName mydominio.com
+        SetEnv APPLICATION_ENV production
+        ServerAlias www.mydominio.com
+        DocumentRoot /var/www/mydominio.com
+        ErrorLog ${APACHE_LOG_DIR}/error.log
+        CustomLog ${APACHE_LOG_DIR}/access.log combined
+</VirtualHost>
+<VirtualHost *:443>
+        ServerAdmin mydominio@.com
+        ServerName mydominio.com
+        SetEnv APPLICATION_ENV production
+        ServerAlias www.mydominio.com
+        SSLEngine on
+        SSLCertificateFile /etc/letsencrypt/live/mydominio.com/fullchain.pem
+        SSLCertificateKeyFile /etc/letsencrypt/live/mydominio.com/privkey.pem
+        DocumentRoot /var/www/mydominio.com
+        ErrorLog ${APACHE_LOG_DIR}/error.log
+        CustomLog ${APACHE_LOG_DIR}/access.log combined
+</VirtualHost>
+
+4. Luego se debe ejecutar el siguiente comando para activar el virtualhost en el apache:
+
+$ a2ensite "mydominio.com.conf"
+
+5. Para desactivar un sitio de apache utilizamos
+
+$ a2dissite "mydominio.com.conf"
+
+6. Para instalar en modulo ssl en apache utilizamos
+
+$ a2enmod ssl
+
+
+
+a2ensite "mydocimnio"
