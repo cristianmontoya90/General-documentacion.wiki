@@ -1,0 +1,5 @@
+-- Privilegios para un usuario a una DB
+GRANT ALL PRIVILEGES ON  dbcompras.* to 'user_sigic'@'190.24.145.162' WITH GRANT OPTION;
+
+-- Resetear contraseña
+ SET PASSWORD FOR 'user_sigic'@'190.250.122.152' = PASSWORD('123456');
