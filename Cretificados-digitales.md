@@ -1,0 +1,1 @@
+https://juncotic.com/x509-certificados-digitales-der-crt-cer/
